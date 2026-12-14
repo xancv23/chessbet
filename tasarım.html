@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>CHESSBET.COM | Satranç İddaa Bülteni</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      color: #f8fafc;
+      background-color: #06070d;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(250, 204, 21, 0.20), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(249, 115, 22, 0.22), transparent 38%),
+        radial-gradient(circle at 50% 96%, rgba(234, 179, 8, 0.12), transparent 44%),
+        linear-gradient(rgba(250, 204, 21, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(249, 115, 22, 0.035) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+      padding-bottom: env(safe-area-inset-bottom);
+      overflow-x: hidden;
+    }
+
+    button,
+    select,
+    input {
+      touch-action: manipulation;
+    }
+
+    header {
+      background: rgba(10, 12, 22, 0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: calc(12px + env(safe-area-inset-top)) 22px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 2px solid #facc15;
+      box-shadow: 0 0 26px rgba(250, 204, 21, 0.24), 0 8px 28px rgba(0, 0, 0, 0.65);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .logo {
+      font-size: clamp(1.08rem, 3.6vw, 1.32rem);
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-shadow: 0 0 14px rgba(250, 204, 21, 0.35);
+      white-space: nowrap;
+    }
+
+    .logo .site-vurgu {
+      color: #facc15;
+      text-shadow: 0 0 14px rgba(250, 204, 21, 0.72);
+    }
+
+    .ust-sekme-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sekme-btn {
+      background: #090c17;
+      border: 1px solid rgba(250, 204, 21, 0.28);
+      color: #cbd5e1;
+      padding: 9px 14px;
+      min-height: 38px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+
+    .sekme-btn:hover {
+      border-color: #fb923c;
+      color: #f8fafc;
+    }
+
+    .sekme-btn.aktif {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      border-color: #fef08a;
+      color: #fff;
+      box-shadow: 0 0 16px rgba(250, 204, 21, 0.45);
+    }
+
+    .bakiye-kutu {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: #090b14;
+      border: 1px solid rgba(251, 146, 60, 0.6);
+      padding: 7px 12px;
+      border-radius: 10px;
+      box-shadow: 0 0 16px rgba(249, 115, 22, 0.2), inset 0 0 12px rgba(0, 0, 0, 0.55);
+      font-size: 0.86rem;
+    }
+
+    .bakiye-tutar {
+      font-weight: 800;
+      color: #fde047;
+      font-size: clamp(0.95rem, 3.2vw, 1.08rem);
+      text-shadow: 0 0 12px rgba(250, 204, 21, 0.65);
+      white-space: nowrap;
+    }
+
+    .btn-bonus {
+      background: linear-gradient(135deg, #facc15, #f97316);
+      color: #180c02;
+      border: 1px solid #fef08a;
+      padding: 7px 11px;
+      min-height: 34px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 0.78rem;
+      font-weight: 800;
+      box-shadow: 0 0 14px rgba(249, 115, 22, 0.5);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+    }
+
+    .btn-bonus:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 20px rgba(250, 204, 21, 0.8);
+      filter: brightness(1.08);
+    }
+
+    .btn-sifirla {
+      background: rgba(244, 63, 94, 0.16);
+      color: #fda4af;
+      border: 1px solid rgba(251, 113, 133, 0.45);
+      padding: 7px 10px;
+      min-height: 34px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 0.76rem;
+      font-weight: 800;
+      transition: all 0.15s ease;
+    }
+
+    .btn-sifirla:hover {
+      background: #f43f5e;
+      color: #fff;
+      border-color: #fda4af;
+    }
+
+    .sayfa-gorunum {
+      display: none;
+    }
+
+    .sayfa-gorunum.aktif {
+      display: block;
+    }
+
+    .ana-duzen {
+      display: grid;
+      grid-template-columns: 1.05fr 1.5fr 1.05fr;
+      gap: 18px;
+      padding: 20px 22px 34px;
+      max-width: 1560px;
+      margin: auto;
+      align-items: start;
+    }
+
+    .panel {
+      background: rgba(12, 15, 27, 0.93);
+      border-radius: 14px;
+      padding: 16px;
+      border: 1px solid rgba(250, 204, 21, 0.22);
+      box-shadow: 0 0 22px rgba(249, 115, 22, 0.08), 0 14px 32px rgba(0, 0, 0, 0.58);
+      min-width: 0;
+    }
+
+    .ana-duzen > .panel:last-child {
+      position: sticky;
+      top: 84px;
+    }
+
+    .panel h2 {
+      margin-top: 0;
+      font-size: clamp(0.94rem, 3.1vw, 1.02rem);
+      font-weight: 700;
+      color: #f8fafc;
+      border-bottom: 1px solid rgba(250, 204, 21, 0.24);
+      padding-bottom: 10px;
+      margin-bottom: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      text-shadow: 0 0 10px rgba(250, 204, 21, 0.18);
+    }
+
+    .filtre-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+
+    .filtre-select {
+      width: 100%;
+      padding: 9px 11px;
+      min-height: 40px;
+      border-radius: 8px;
+      border: 1px solid rgba(250, 204, 21, 0.28);
+      background: #090c17;
+      color: #f8fafc;
+      font-size: 0.88rem;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .filtre-select:focus {
+      border-color: #facc15;
+    }
+
+    #macListesi {
+      max-height: 76vh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-right: 4px;
+    }
+
+    .mac-kart {
+      background: #090c17;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-left: 4px solid #f59e0b;
+      border-radius: 10px;
+      padding: 12px 13px;
+      margin-bottom: 9px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .mac-kart:hover {
+      border-color: #fb923c;
+      border-left-color: #fde047;
+      background: #121526;
+      box-shadow: 0 0 15px rgba(251, 146, 60, 0.25);
+      transform: translateX(2px);
+    }
+
+    .mac-kart.aktif {
+      border-color: #facc15;
+      border-left-color: #facc15;
+      background: linear-gradient(90deg, rgba(249, 115, 22, 0.24), rgba(250, 204, 21, 0.08), #121322);
+      box-shadow: 0 0 20px rgba(250, 204, 21, 0.34);
+    }
+
+    .mac-ust {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 6px;
+    }
+
+    .mac-alt {
+      font-size: 0.78rem;
+      color: #94a3b8;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .mac-rozet {
+      color: #fde047;
+      font-weight: 700;
+      font-size: 0.75rem;
+      white-space: nowrap;
+    }
+
+    .oyuncu-analiz-kutu {
+      background: #090c17;
+      border: 1px solid rgba(250, 204, 21, 0.24);
+      border-radius: 11px;
+      padding: 11px 12px;
+      margin-bottom: 12px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .oyuncu-profil-kart {
+      background: #101424;
+      border: 1px solid rgba(251, 146, 60, 0.24);
+      border-radius: 9px;
+      padding: 10px 11px;
+    }
+
+    .oyuncu-profil-ad {
+      font-weight: 800;
+      font-size: 0.86rem;
+      color: #fde047;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .profil-cubuk-satir {
+      margin-bottom: 6px;
+    }
+
+    .profil-cubuk-satir:last-child {
+      margin-bottom: 0;
+    }
+
+    .profil-cubuk-ust {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.73rem;
+      color: #cbd5e1;
+      margin-bottom: 2px;
+    }
+
+    .profil-bar-arka {
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.18);
+      overflow: hidden;
+    }
+
+    .profil-bar-doluluk {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #f59e0b, #f97316);
+    }
+
+    .market-kutu {
+      background: #090c17;
+      border-radius: 11px;
+      padding: 12px 13px;
+      margin-bottom: 11px;
+      border: 1px solid rgba(250, 204, 21, 0.16);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .market-kutu:hover {
+      border-color: rgba(251, 146, 60, 0.45);
+      box-shadow: 0 0 14px rgba(249, 115, 22, 0.12);
+    }
+
+    .market-baslik {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #f8fafc;
+      margin-bottom: 9px;
+      padding-left: 8px;
+      border-left: 3px solid #fb923c;
+      text-shadow: 0 0 8px rgba(251, 146, 60, 0.26);
+    }
+
+    .secenek-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 8px;
+    }
+
+    .oran-btn {
+      background: #101424;
+      border: 1px solid rgba(250, 204, 21, 0.24);
+      color: #f8fafc;
+      padding: 10px 9px;
+      min-height: 54px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      font-size: 0.82rem;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+
+    .oran-btn:hover {
+      border-color: #fb923c;
+      background: #1a1b30;
+      box-shadow: 0 0 15px rgba(251, 146, 60, 0.34);
+      transform: translateY(-1px);
+    }
+
+    .oran-btn.secili {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      border-color: #fef08a;
+      color: #fff;
+      font-weight: 700;
+      box-shadow: 0 0 20px rgba(250, 204, 21, 0.55);
+    }
+
+    .oran-deger {
+      color: #fde047;
+      font-weight: 800;
+      font-size: 0.96rem;
+      background: rgba(6, 7, 13, 0.8);
+      padding: 2px 8px;
+      border-radius: 6px;
+      text-shadow: 0 0 8px rgba(250, 204, 21, 0.55);
+    }
+
+    .oran-btn.secili .oran-deger {
+      color: #fffbeb;
+      background: rgba(24, 12, 2, 0.55);
+    }
+
+    .kupon-temizle-btn {
+      background: rgba(244, 63, 94, 0.14);
+      border: 1px solid rgba(251, 113, 133, 0.35);
+      color: #fda4af;
+      padding: 5px 10px;
+      min-height: 30px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .kupon-temizle-btn:hover {
+      background: #f43f5e;
+      color: #fff;
+    }
+
+    .hazir-kupon-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .btn-hazir-kupon {
+      background: #101424;
+      border: 1px solid rgba(250, 204, 21, 0.32);
+      color: #fde047;
+      padding: 8px 8px;
+      min-height: 36px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 0.76rem;
+      font-weight: 700;
+      transition: all 0.14s ease;
+    }
+
+    .btn-hazir-kupon:hover {
+      border-color: #fb923c;
+      background: #1a1b30;
+    }
+
+    #kuponListesi {
+      max-height: 240px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-right: 2px;
+    }
+
+    .kupon-item {
+      background: #090c17;
+      border: 1px solid rgba(250, 204, 21, 0.32);
+      border-left: 3px solid #facc15;
+      padding: 10px 30px 10px 11px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      position: relative;
+      font-size: 0.83rem;
+      box-shadow: 0 0 12px rgba(250, 204, 21, 0.1);
+    }
+
+    .kupon-sil {
+      position: absolute;
+      right: 8px;
+      top: 8px;
+      background: rgba(244, 63, 94, 0.16);
+      border: 1px solid rgba(251, 113, 133, 0.35);
+      color: #fda4af;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      line-height: 1;
+      transition: all 0.14s ease;
+    }
+
+    .kupon-sil:hover {
+      background: #f43f5e;
+      color: #fff;
+      box-shadow: 0 0 10px rgba(244, 63, 94, 0.6);
+    }
+
+    .kupon-ozet {
+      background: #090c17;
+      border: 1px solid rgba(251, 146, 60, 0.28);
+      padding: 12px;
+      border-radius: 10px;
+      margin-top: 12px;
+    }
+
+    .satir {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 9px;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+
+    .tutar-input {
+      width: 100%;
+      padding: 10px 12px;
+      min-height: 42px;
+      border-radius: 8px;
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      background: #101424;
+      color: #f8fafc;
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .tutar-input::placeholder {
+      color: #94a3b8;
+      font-weight: 500;
+      font-size: 0.88rem;
+    }
+
+    .tutar-input:focus {
+      border-color: #facc15;
+      box-shadow: 0 0 15px rgba(250, 204, 21, 0.38);
+    }
+
+    .hizli-tutar-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 11px;
+    }
+
+    .hizli-tutar-btn {
+      background: #101424;
+      border: 1px solid rgba(250, 204, 21, 0.28);
+      color: #fde047;
+      padding: 8px 4px;
+      min-height: 34px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.75rem;
+      font-weight: 800;
+      transition: all 0.14s ease;
+    }
+
+    .hizli-tutar-btn:hover {
+      border-color: #fb923c;
+      background: #1a1b30;
+    }
+
+    .btn-oyna {
+      width: 100%;
+      padding: 12px;
+      min-height: 44px;
+      background: linear-gradient(135deg, #facc15, #f97316);
+      color: #180c02;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      border: 1px solid #fef08a;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.96rem;
+      box-shadow: 0 0 18px rgba(249, 115, 22, 0.5);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+    }
+
+    .btn-oyna:hover {
+      filter: brightness(1.08);
+      box-shadow: 0 0 24px rgba(250, 204, 21, 0.78);
+      transform: translateY(-1px);
+    }
+
+    #gecmisKuponlar {
+      max-height: 280px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-right: 2px;
+    }
+
+    .gecmis-kupon {
+      background: #090c17;
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-top: 8px;
+      font-size: 0.8rem;
+      border: 1px solid rgba(250, 204, 21, 0.22);
+    }
+
+    .gecmis-kupon.iade {
+      border-color: #64748b;
+      opacity: 0.8;
+    }
+
+    .gecmis-kupon.tuttu {
+      border-color: rgba(34, 197, 94, 0.55);
+      background: rgba(20, 83, 45, 0.16);
+    }
+
+    .gecmis-kupon.yatti {
+      border-color: rgba(244, 63, 94, 0.55);
+      background: rgba(136, 19, 55, 0.16);
+    }
+
+    .kupon-detay-liste {
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed rgba(148, 163, 184, 0.2);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.74rem;
+    }
+
+    .bahis-durum-satir {
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      color: #cbd5e1;
+    }
+
+    .bahis-tuttu {
+      color: #4ade80;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .bahis-yatti {
+      color: #fb7185;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .bahis-beklemede {
+      color: #fde047;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .gecmis-alt {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-iade {
+      background: #f59e0b;
+      color: #1e1b08;
+      border: 1px solid #fde047;
+      padding: 6px 10px;
+      min-height: 32px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.75rem;
+      font-weight: 700;
+      box-shadow: 0 0 10px rgba(245, 158, 11, 0.35);
+      transition: all 0.14s ease;
+    }
+
+    .btn-iade:hover {
+      background: #fbbf24;
+      box-shadow: 0 0 14px rgba(251, 191, 36, 0.65);
+    }
+
+    .rozet-iade {
+      background: #334155;
+      color: #cbd5e1;
+      padding: 4px 8px;
+      border-radius: 5px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .rozet-tuttu {
+      background: rgba(34, 197, 94, 0.22);
+      border: 1px solid rgba(74, 222, 128, 0.5);
+      color: #4ade80;
+      padding: 4px 8px;
+      border-radius: 5px;
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+
+    .rozet-yatti {
+      background: rgba(244, 63, 94, 0.22);
+      border: 1px solid rgba(251, 113, 133, 0.5);
+      color: #fb7185;
+      padding: 4px 8px;
+      border-radius: 5px;
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+
+    .kontrol-sayfa-duzen {
+      max-width: 1420px;
+      margin: 18px auto 34px;
+      padding: 0 18px;
+    }
+
+    .sonuc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 11px;
+      margin-bottom: 14px;
+    }
+
+    .sonuc-alan-kutu {
+      background: #090c17;
+      border: 1px solid rgba(250, 204, 21, 0.2);
+      border-radius: 9px;
+      padding: 10px 12px;
+    }
+
+    .sonuc-alan-kutu label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #fde047;
+      margin-bottom: 6px;
+    }
+
+    .sonuc-aksiyon-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .sonuc-bilgi-notu {
+      font-size: 0.82rem;
+      color: #94a3b8;
+    }
+
+    .kontrol-ozet-liste {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #06070d;
+      border-radius: 8px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: rgba(250, 204, 21, 0.32);
+      border-radius: 8px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(249, 115, 22, 0.6);
+    }
+
+    @media (max-width: 1100px) {
+      .ana-duzen {
+        grid-template-columns: 1fr;
+      }
+
+      .ana-duzen > .panel:last-child {
+        position: static;
+      }
+
+      #macListesi {
+        max-height: 290px;
+      }
+
+      .oyuncu-analiz-kutu {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      header {
+        padding: calc(10px + env(safe-area-inset-top)) 12px 10px;
+        gap: 8px;
+      }
+
+      .ust-sekme-bar {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+      }
+
+      .sekme-btn {
+        width: 100%;
+        padding: 8px 8px;
+        font-size: 0.78rem;
+      }
+
+      .bakiye-kutu {
+        width: 100%;
+        justify-content: space-between;
+        padding: 7px 10px;
+        gap: 6px;
+      }
+
+      .ana-duzen {
+        padding: 12px 12px 28px;
+        gap: 12px;
+      }
+
+      .panel {
+        padding: 13px;
+        border-radius: 12px;
+      }
+
+      .secenek-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .sonuc-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .kontrol-sayfa-duzen {
+        margin: 12px auto 28px;
+        padding: 0 12px;
+      }
+
+      .sonuc-aksiyon-bar .btn-bonus {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .secenek-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hizli-tutar-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">♟️ <span class="site-vurgu">CHESSBET.COM</span></div>
+
+  <div class="ust-sekme-bar">
+    <button type="button" class="sekme-btn aktif" id="sekmeBultenBtn">📋 Bülten & Kupon</button>
+    <button type="button" class="sekme-btn" id="sekmeKontrolBtn">📺 Maç Sonucu & Kontrol</button>
+  </div>
+
+  <div class="bakiye-kutu">
+    <span>Bakiye:</span>
+    <span class="bakiye-tutar" id="bakiyeText">1000.00 TL</span>
+    <button type="button" class="btn-bonus" id="bonusBtn">+500 Tl</button>
+    <button type="button" class="btn-sifirla" id="sifirlaBtn">Sıfırla</button>
+  </div>
+</header>
+
+<section id="bultenGorunumu" class="sayfa-gorunum aktif">
+  <div class="ana-duzen">
+    <div class="panel">
+      <h2>📅 Karşılaşmalar (7 Oyuncu • 21 Maç)</h2>
+      <div class="filtre-bar">
+        <select id="oyuncuFiltre" class="filtre-select">
+          <option value="hepsi">Tüm Oyuncular (21 Maç)</option>
+        </select>
+      </div>
+      <div id="macListesi"></div>
+    </div>
+
+    <div class="panel">
+      <h2 id="seciliMacBaslik">🎯 Karşılaşma Detayı</h2>
+      <div id="oyuncuAnalizAlani"></div>
+      <div id="marketAlani"></div>
+    </div>
+
+    <div class="panel">
+      <h2>
+        <span>🧾 Kuponum (<span id="kuponSayi">0</span>)</span>
+        <button type="button" class="kupon-temizle-btn" id="kuponTemizleBtn">Temizle</button>
+      </h2>
+
+      <div class="hazir-kupon-bar">
+        <button type="button" class="btn-hazir-kupon" id="hazirRastgeleBtn">🎲 Rastgele Kupon</button>
+        <button type="button" class="btn-hazir-kupon" id="hazirSurprizBtn">♟️ Sürpriz Kupon</button>
+      </div>
+
+      <div id="kuponListesi">
+        <p style="color:#94a3b8; font-size:0.9rem;">Henüz oran seçmediniz.</p>
+      </div>
+
+      <div class="kupon-ozet">
+        <div class="satir"><span>Toplam Oran:</span><strong id="toplamOran" style="color:#facc15;">1.00</strong></div>
+        <input type="number" id="tutarInput" class="tutar-input" inputmode="decimal" min="1" placeholder="Yatırılacak tutarı giriniz" />
+        <div class="hizli-tutar-grid">
+          <button type="button" class="hizli-tutar-btn" data-tutar="25">25</button>
+          <button type="button" class="hizli-tutar-btn" data-tutar="50">50</button>
+          <button type="button" class="hizli-tutar-btn" data-tutar="100">100</button>
+          <button type="button" class="hizli-tutar-btn" data-tutar="250">250</button>
+          <button type="button" class="hizli-tutar-btn" data-tutar="tumu">TÜMÜ</button>
+        </div>
+        <div class="satir"><span>Olası Kazanç:</span><strong id="olasiKazanc" style="color:#fde047;">0.00 tl</strong></div>
+        <button type="button" class="btn-oyna" id="kuponOynaBtn">KUPONU OYNA</button>
+      </div>
+
+      <h2 style="margin-top:20px;">📜 Oynanan Kuponlar</h2>
+      <div id="gecmisKuponlar"></div>
+    </div>
+  </div>
+</section>
+
+<section id="kontrolGorunumu" class="sayfa-gorunum">
+  <div class="kontrol-sayfa-duzen">
+    <div class="panel">
+      <h2>
+        <span>📺 İzlenen Maç Sonucu Gir & Kupon Kontrolü</span>
+        <button type="button" class="kupon-temizle-btn" id="bulteneDonBtn">← Bültene Dön</button>
+      </h2>
+      <div class="filtre-bar">
+        <select id="sonucMacSecici" class="filtre-select"></select>
+      </div>
+      <div id="sonucFormAlanlari" class="sonuc-grid"></div>
+      <div class="sonuc-aksiyon-bar">
+        <span class="sonuc-bilgi-notu">Maçta gördüğün gerçek olayları seçip kuponlarını anında kontrol edebilirsin. Bültendeki seçili maç, kupon ve bakiye durumun korunur.</span>
+        <button type="button" class="btn-bonus" id="sonucuKaydetVeKontrolEtBtn">✅ Sonucu Kaydet ve Kuponları Kontrol Et</button>
+      </div>
+      <div id="kontrolKuponDurumlari" class="kontrol-ozet-liste"></div>
+    </div>
+  </div>
+</section>
+
+<script src="tasarımkodu.js"></script>
+</body>
+</html>
